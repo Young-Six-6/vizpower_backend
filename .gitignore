@@ -1,0 +1,27 @@
+# Python caches and local environments
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Runtime state, logs and local settings
+*.log
+*.bak*
+logs/
+work/
+settings_overrides.json
+None
+
+# Generated or user-provided media
+make_wrf/
+mp4/
+wrf_courses/
+webgui-shots/
+_keygen_test/
+update_files/*.apk
+
+# Editor and OS metadata
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

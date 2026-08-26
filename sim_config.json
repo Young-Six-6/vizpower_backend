@@ -1,0 +1,205 @@
+{
+  "server": {
+    "bind_ip": "0.0.0.0",
+    "login_ports": [
+      4100
+    ],
+    "meeting_port": 4101,
+    "public_server_ip": "192.168.3.3",
+    "control_port": 4199,
+    "update_http_port": 8080,
+    "use_http_8081": false,
+    "http_fallback_on_login": true,
+    "dual_port": 7000
+  },
+  "logging": {
+    "level": "DEBUG",
+    "file": "server_utf8.log",
+    "hex_dump": true
+  },
+  "keepalive": {
+    "enabled": true,
+    "reply": true,
+    "push_interval_s": 5.0
+  },
+  "memberlist": {
+    "broadcast_join": true,
+    "broadcast_join_order": true,
+    "broadcast_leave": true,
+    "auto_status_sync": true
+  },
+  "status": {},
+  "speak": {
+    "relay_notify": true
+  },
+  "mute": {
+    "initial_muted_webuids": []
+  },
+  "record": {
+    "default_state": "off",
+    "push_interval_s": 0.0,
+    "info_map": {
+      "RS": "1",
+      "RE": "0",
+      "mtid": "55",
+      "mst": "1699999999",
+      "met": "1700000000",
+      "msj": "模拟录制课"
+    }
+  },
+  "updater": {
+    "enabled": true,
+    "port": 8080,
+    "apk_dir": "update_files",
+    "ini": {
+      "apkinfo": {
+        "APKFileName": "vizpower_sim.apk"
+      },
+      "versioninfo": {
+        "NewVersionName": "9.9.9",
+        "NewVersioncDescription": "模拟后端测试版",
+        "NewVersionNotes": "仅供调试",
+        "NewVersionCode": 1,
+        "SupportVersionCode": 1
+      }
+    }
+  },
+  "notify_pushes": [
+    {
+      "start_delay_s": 3,
+      "interval_s": 0,
+      "type": 2,
+      "info_map": {
+        "mtid": "55",
+        "tid": "1",
+        "msj": "模拟课程",
+        "mst": "1699999900",
+        "mbt": "1",
+        "mat": "2",
+        "met": "50",
+        "mdt": "50",
+        "mnr": "0",
+        "suc": "2",
+        "hls": "1"
+      }
+    }
+  ],
+  "rooms": {
+    "count": 4,
+    "meeting_ids": [],
+    "base_meeting_id": 55,
+    "auto_create": true,
+    "overflow": "reuse_first",
+    "meetings": [
+      {
+        "meeting_id": 55,
+        "subject": "模拟课堂 1",
+        "chairman": "模拟老师",
+        "duration_s": 2400,
+        "before_s": 600,
+        "listen_type": 0,
+        "nick": "演示学生A",
+        "presenter_name": "主讲·王老师"
+      },
+      {
+        "meeting_id": 56,
+        "subject": "模拟课堂 2",
+        "chairman": "模拟老师",
+        "duration_s": 2400,
+        "before_s": 600,
+        "listen_type": 0,
+        "nick": "演示学生B",
+        "presenter_name": "助教·李老师"
+      },
+      {
+        "meeting_id": 57,
+        "subject": "模拟课堂 3",
+        "chairman": "模拟老师",
+        "duration_s": 2400,
+        "before_s": 600,
+        "listen_type": 0,
+        "nick": "演示学生C",
+        "presenter_name": "主讲·刘老师"
+      },
+      {
+        "meeting_id": 58,
+        "subject": "模拟课堂 4",
+        "chairman": "模拟老师",
+        "duration_s": 2400,
+        "before_s": 600,
+        "listen_type": 0,
+        "nick": "演示学生D",
+        "presenter_name": "助教·陈老师"
+      }
+    ]
+  },
+  "replay": {
+    "enabled": true,
+    "count": 6,
+    "dir": "wrf_courses",
+    "prefix": "replay",
+    "seed_from": "",
+    "video_dir": "replay_files",
+    "video_replace_existing": false,
+    "ffmpeg": "C:\\\\Users\\\\wang\\\\AppData\\\\Local\\\\meetily\\\\ffmpeg.exe",
+    "video_user_id": 490103574,
+    "video_width": 360,
+    "video_height": 480,
+    "video_scale": true,
+    "video_fps": 25,
+    "video_crf": 23,
+    "video_gop_frames": 0,
+    "video_primary_interval_s": 20,
+    "video_offset_ms": 1000,
+    "video_version": 1503,
+    "video_bit_rate": 500,
+    "video_with_chat": false,
+    "video_include_opening": true,
+    "video_opening_mode": "native",
+    "video_opening_template": "",
+    "video_desktop_share": false
+  },
+  "weblogin": {
+    "enabled": true,
+    "meeting_user_id": 8088,
+    "user_name": "调试学生",
+    "user_project": "演示学校",
+    "user_unit": "演示学校",
+    "user_class": "调试一班",
+    "meeting_prefix": "模拟课堂",
+    "meeting_chairman": "模拟老师",
+    "meeting_duration_s": 2400,
+    "meeting_before_s": 600,
+    "listen_type": 0,
+    "replay_files_per_course": 3
+  },
+  "auth": {
+    "enabled": true,
+    "mode": "pwd2",
+    "encode_type": "Plain",
+    "default_password": "123456",
+    "users": {
+      "qq": "123456",
+      "teacher01": "123456"
+    },
+    "display_names": {},
+    "whitelist_only": true,
+    "roles": {
+      "teacher01": "teacher"
+    },
+    "webuids": {},
+    "auto_register": false
+  },
+  "course_access": {
+    "enabled": true,
+    "default_policy": "all",
+    "teacher_all_courses": true,
+    "users": {}
+  },
+  "meeting_access": {
+    "enabled": true,
+    "default_policy": "all",
+    "teacher_all_meetings": true,
+    "users": {}
+  }
+}

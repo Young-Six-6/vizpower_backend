@@ -1,0 +1,18 @@
+* text=auto
+
+*.py text eol=lf
+*.md text eol=lf
+*.json text eol=lf
+*.js text eol=lf
+*.css text eol=lf
+*.html text eol=lf
+*.ini text eol=crlf
+
+*.bin binary
+*.ico binary
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.ttf binary
+*.wrf binary
+*.apk binary
