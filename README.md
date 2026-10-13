@@ -1,6 +1,6 @@
 # Vizpower Backend
 
-面向 Vizpower 客户端的 Python 模拟后端，提供登录、会议交互、回放和 Web 管理界面。
+面向 Vizpower （无限宝）客户端的 Python 模拟后端，提供登录、会议交互、回放（支持mp4转wrf）和 Web 管理界面。
 
 ## 快速开始
 
