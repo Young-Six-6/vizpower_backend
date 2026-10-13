@@ -1,24 +1,38 @@
 # Vizpower Backend
 
-用 Python 实现的后端，多模块拆分。
-
-Python 后端采用 MIT License。
-`webgui-dist/` 是基于 WinUI on Web 的独立 GPL-3.0 WebUI 组件，适用其目录内单独的许可证。
+面向 Vizpower 客户端的 Python 模拟后端，提供登录、会议交互、回放和 Web 管理界面。
 
 ## 快速开始
+
+建议使用 Python 3.10+，在项目根目录执行：
 
 ```bash
 python run_server.py
 ```
 
-启动成功会自动用默认浏览器打开 `http://127.0.0.1:8080/settings`
-在 Web 登录 → 替代端口8080 打开开关后，页面会迁移到 `http://127.0.0.1:8081/settings`。
+启动后默认自动打开 [管理页面](http://127.0.0.1:8080/settings)。在「Web 登录」中开启「替代端口8080」，HTTP 服务与管理页面会切换到 `8081`。
 
-环境变量（均可选，优先级低于 `sim_config.json`）：
+手机与电脑处于同一局域网时，在客户端填写 `http://<电脑局域网IP>:8080`；启用替代端口后改用 `8081`。下发给客户端的服务器地址可在管理页面中修改。
 
-| 变量 | 默认 | 说明 |
+后端主要使用 Python 标准库，`pyDes` 已内置；MP4 转 WRF 功能另需 FFmpeg。
+
+## 配置
+
+基础配置位于 `sim_config.json`，网页修改保存在 `settings_overrides.json`，重启后仍生效。配置覆盖顺序为：默认值 → 基础配置 → 环境变量（服务器与日志项）→ 网页设置。HTTP 端口最终由「替代端口8080」开关决定。
+
+常用环境变量（均可选）：
+
+| 变量 | 默认值 | 说明 |
 |---|---|---|
-| `LOGIN_PORTS` | `4100` | 登录端口，可逗号分隔多开 |
+| `LOGIN_PORTS` | `4100` | 登录端口，多个端口用逗号分隔 |
 | `MEETING_PORT` | `4101` | 会议端口 |
-| `PUBLIC_SERVER_IP` | 自动探测局域网 IP | 下发给手机的会议ip |
-| `DUAL_PORT` | `7000` | 登录服+会议服同端口按连接类型分流设 0 关闭 |
+| `PUBLIC_SERVER_IP` | 配置中的地址或自动探测 | 下发给客户端的服务器 IP 或域名 |
+| `DUAL_PORT` | `7000` | 登录与会议共用端口，设为 `0` 关闭 |
+| `SIM_CONFIG` | 项目根目录的 `sim_config.json` | 指定基础配置文件 |
+| `SIM_NO_BROWSER` | 未设置 | 设为 `1` 禁止启动时自动打开浏览器 |
+
+模块划分与协议细节见 [架构笔记](docs/architecture-notes.md)。
+
+## 许可证
+
+Python 后端采用 [MIT License](LICENSE)。`webgui-dist/` 基于 WinUI on Web，采用独立的 [GPL-3.0 许可证](webgui-dist/LICENSE)，详见 [WebUI 声明](webgui-dist/NOTICE.md)。
