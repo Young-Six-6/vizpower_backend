@@ -141,7 +141,7 @@
     "seed_from": "",
     "video_dir": "replay_files",
     "video_replace_existing": false,
-    "ffmpeg": "C:\\\\Users\\\\wang\\\\AppData\\\\Local\\\\meetily\\\\ffmpeg.exe",
+    "ffmpeg": "ffmpeg",
     "video_user_id": 490103574,
     "video_width": 360,
     "video_height": 480,

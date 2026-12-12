@@ -25,3 +25,12 @@ update_files/*.apk
 .idea/
 .DS_Store
 Thumbs.db
+
+# Local documentation folder
+/docs/
+
+# Local WRF reverse-engineering/test helpers and sample
+/gen_probe.py
+/gen_mini.py
+/_test_conv.py
+/probe_opening.bin

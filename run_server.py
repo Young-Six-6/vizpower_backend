@@ -1,5 +1,4 @@
 """便捷启动入口： python run_server.py
-等价于 PYTHONPATH=. python -m backend.server，避免脚本模式下相对导入问题。
 """
 from __future__ import annotations
 
