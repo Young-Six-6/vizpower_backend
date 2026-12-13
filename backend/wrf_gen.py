@@ -563,14 +563,6 @@ def _ffmpeg_opus_packets(ffmpeg: str, mp4_path: str, *, sample_rate: int,
         "-f", "ogg", "pipe:1",
     ]
     p = subprocess.run(cmd, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
-    # GPU 驱动、FFmpeg 编译选项或特定源视频不兼容时，自动回退到已验证的
-    # libx264 路径，避免因为性能选项让 WRF 生成直接失败。
-    if p.returncode != 0 and scale and str(encoder or "cpu").lower() != "cpu":
-        log.warning("GPU 编码 %s 失败，自动回退 CPU: %s", encoder,
-                    p.stderr.decode(errors="ignore")[-240:])
-        return _ffmpeg_annexb_with_aud(
-            ffmpeg, mp4_path, scale=scale, width=width, height=height, fps=fps,
-            crf=crf, gop_frames=gop_frames, duration_s=duration_s, encoder="cpu", threads=threads)
     if p.returncode != 0:
         detail = p.stderr.decode(errors="ignore")[-400:]
         raise RuntimeError("ffmpeg Opus 音频转码失败: %s" % detail)
